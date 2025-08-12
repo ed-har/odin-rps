@@ -13,9 +13,8 @@
         const rock = "rock";
         const paper = "paper";
         const scissor = "scissor";
-
-        let humanScore;
-        let computerScore;
+        const draw = "draw";
+        const numberOfRounds = 5;
 
         function getComputerChoice() {
             const randomNumber = Math.random();
@@ -30,21 +29,54 @@
         }
 
         function playRound(playerChoice, computerChoice) {
-            if (playerChoice == computerChoice) return "Draw!";
+            if (playerChoice == computerChoice) {
+                console.log("Draw!");
+                return draw;
+            };
+
             let playerHasWon = (
                 playerChoice == rock && computerChoice == scissor ||
                 playerChoice == paper && computerChoice == rock ||
                 playerChoice == scissor && computerChoice == paper);
-            if (playerHasWon) return `You win! ${playerChoice} beats ${computerChoice}.`;
-            return `You lose! ${computerChoice} beats ${playerChoice}.`;
+
+            if (playerHasWon) {
+                console.log(`You win! ${playerChoice} beats ${computerChoice}.`);
+            } else {
+                console.log(`You lose! ${computerChoice} beats ${playerChoice}.`);
+            }
+
+            return playerHasWon;
         }
 
-        const computerChoice = getComputerChoice();
-        const playerChoice = getPlayerChoice();
+        function playGame(numberOfRounds) {
+            let computerChoice, playerChoice, playerHasWon;
+            let playerScore = 0;
+            let computerScore = 0;
 
-        console.log(playerChoice);
-        console.log(computerChoice);
-        console.log(playRound(playerChoice, computerChoice));
+            for (let i = 0; i < numberOfRounds; i++) {
+                computerChoice = getComputerChoice();
+                playerChoice = getPlayerChoice();
+                playerHasWon = playRound(playerChoice, computerChoice);
+
+                if (playerHasWon == draw) {
+                    continue;
+                } else if (playerHasWon) {
+                    playerScore++;
+                } else {
+                    computerScore++;
+                }
+            }
+
+            if (playerScore == computerScore) {
+                console.log("The game was a draw!");
+            } else if (playerScore > computerScore) {
+                console.log("You won the game!");
+            } else {
+                console.log("You lose!");
+            }
+        }
+
+        playGame(numberOfRounds);
 
     </script>
 
