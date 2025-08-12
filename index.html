@@ -24,8 +24,7 @@
         }
 
         function getPlayerChoice() {
-            const playerChoice = prompt();
-            return playerChoice.toLowerCase();
+            return prompt("Rock, paper, or scissor?").toLowerCase();
         }
 
         function playRound(playerChoice, computerChoice) {
@@ -52,8 +51,10 @@
             let computerChoice, playerChoice, playerHasWon;
             let playerScore = 0;
             let computerScore = 0;
+            const gamePoint = Math.floor(numberOfRounds / 2) + 1;
 
             for (let i = 0; i < numberOfRounds; i++) {
+                if (playerScore == gamePoint || computerScore == gamePoint) break;
                 computerChoice = getComputerChoice();
                 playerChoice = getPlayerChoice();
                 playerHasWon = playRound(playerChoice, computerChoice);
