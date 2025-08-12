@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+
 <body>
 
     <script>
         const rock = "rock";
         const paper = "paper";
         const scissor = "scissor";
+
+        let humanScore;
+        let computerScore;
 
         function getComputerChoice() {
             const randomNumber = Math.random();
@@ -19,9 +24,30 @@
             return scissor;
         }
 
-        console.log(getComputerChoice())
+        function getPlayerChoice() {
+            const playerChoice = prompt();
+            return playerChoice.toLowerCase();
+        }
+
+        function playRound(playerChoice, computerChoice) {
+            if (playerChoice == computerChoice) return "Draw!";
+            let playerHasWon = (
+                playerChoice == rock && computerChoice == scissor ||
+                playerChoice == paper && computerChoice == rock ||
+                playerChoice == scissor && computerChoice == paper);
+            if (playerHasWon) return `You win! ${playerChoice} beats ${computerChoice}.`;
+            return `You lose! ${computerChoice} beats ${playerChoice}.`;
+        }
+
+        const computerChoice = getComputerChoice();
+        const playerChoice = getPlayerChoice();
+
+        console.log(playerChoice);
+        console.log(computerChoice);
+        console.log(playRound(playerChoice, computerChoice));
 
     </script>
-    
+
 </body>
+
 </html>
