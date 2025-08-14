@@ -8,76 +8,63 @@
 </head>
 
 <body>
+    <div id="player-choice">
+        <button id="rock">Rock</button>
+        <button id="paper">Paper</button>
+        <button id="scissor">Scissor</button>
+    </div>
+
+    <div id="result">Pick your choice and start the game!</div>
+    <div>
+        <p id="player-score">Your score: <span>0</span></p>
+        <p id="computer-score">Computer score: <span>0</span></p>
+    </div>
 
     <script>
-        const rock = "rock";
-        const paper = "paper";
-        const scissor = "scissor";
-        const draw = "draw";
-        const numberOfRounds = 5;
-
         function getComputerChoice() {
             const randomNumber = Math.random();
-            if (randomNumber < 0.33) return rock;
-            if (randomNumber < 0.66) return paper;
-            return scissor;
-        }
-
-        function getPlayerChoice() {
-            return prompt("Rock, paper, or scissor?").toLowerCase();
+            if (randomNumber < 0.33) return "rock";
+            if (randomNumber < 0.66) return "paper";
+            return "scissor";
         }
 
         function playRound(playerChoice, computerChoice) {
+            const result = document.querySelector("#result");
             if (playerChoice == computerChoice) {
-                console.log("Draw!");
-                return draw;
+                result.textContent = "Draw!";
+                return "draw";
             };
-
             let playerHasWon = (
-                playerChoice == rock && computerChoice == scissor ||
-                playerChoice == paper && computerChoice == rock ||
-                playerChoice == scissor && computerChoice == paper);
-
+                playerChoice == "rock" && computerChoice == "scissor" 
+                || playerChoice == "paper" && computerChoice == "rock" 
+                || playerChoice == "scissor" && computerChoice == "paper");
             if (playerHasWon) {
-                console.log(`You win! ${playerChoice} beats ${computerChoice}.`);
+                result.textContent = `You win! ${playerChoice} beats ${computerChoice}.`;
             } else {
-                console.log(`You lose! ${computerChoice} beats ${playerChoice}.`);
+                result.textContent = `You lose! ${computerChoice} beats ${playerChoice}.`;
             }
-
             return playerHasWon;
         }
 
-        function playGame(numberOfRounds) {
-            let computerChoice, playerChoice, playerHasWon;
-            let playerScore = 0;
-            let computerScore = 0;
-            const gamePoint = Math.floor(numberOfRounds / 2) + 1;
-
-            for (let i = 0; i < numberOfRounds; i++) {
-                if (playerScore == gamePoint || computerScore == gamePoint) break;
-                computerChoice = getComputerChoice();
-                playerChoice = getPlayerChoice();
-                playerHasWon = playRound(playerChoice, computerChoice);
-
-                if (playerHasWon == draw) {
-                    continue;
-                } else if (playerHasWon) {
-                    playerScore++;
-                } else {
-                    computerScore++;
-                }
+        const gamePoint = 3;
+        function updateGame(roundResult) {
+            const playerScore = document.querySelector("#player-score > span");
+            const computerScore = document.querySelector("#computer-score > span");
+            const result = document.querySelector("#result");
+            roundResult ? playerScore.textContent++ : computerScore.textContent++;
+            if (playerScore.textContent === gamePoint) {
+                result.textContent = "You won the game!";
+            } else if (computerScore.textContent == gamePoint) {
+                result.textContent = "You lost the game :(";
             }
+        };
 
-            if (playerScore == computerScore) {
-                console.log("The game was a draw!");
-            } else if (playerScore > computerScore) {
-                console.log("You won the game!");
-            } else {
-                console.log("You lose!");
-            }
-        }
-
-        playGame(numberOfRounds);
+        const choiceClick = document.querySelector("#player-choice");
+        choiceClick.addEventListener("click", (e) => {
+            const playerChoice = e.target.textContent.toLowerCase();
+            const roundResult = playRound(playerChoice, getComputerChoice());
+            updateGame(roundResult);
+        });
 
     </script>
 
