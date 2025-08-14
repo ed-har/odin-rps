@@ -29,7 +29,7 @@ function capitalize(text) {
     return text.slice(0, 1).toUpperCase() + text.slice(1)
 }
 
-const gamePoint = 3;
+const gamePoint = 5;
 let playerScore = 0;
 let computerScore = 0;
 
