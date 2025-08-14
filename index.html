@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -14,59 +16,13 @@
         <button id="scissor">Scissor</button>
     </div>
 
+    <button id="restart" class="hidden">Restart the Game</button>
+
     <div id="result">Pick your choice and start the game!</div>
-    <div>
+    <div id="score">
         <p id="player-score">Your score: <span>0</span></p>
         <p id="computer-score">Computer score: <span>0</span></p>
     </div>
-
-    <script>
-        function getComputerChoice() {
-            const randomNumber = Math.random();
-            if (randomNumber < 0.33) return "rock";
-            if (randomNumber < 0.66) return "paper";
-            return "scissor";
-        }
-
-        function playRound(playerChoice, computerChoice) {
-            const result = document.querySelector("#result");
-            if (playerChoice == computerChoice) {
-                result.textContent = "Draw!";
-                return "draw";
-            };
-            let playerHasWon = (
-                playerChoice == "rock" && computerChoice == "scissor" 
-                || playerChoice == "paper" && computerChoice == "rock" 
-                || playerChoice == "scissor" && computerChoice == "paper");
-            if (playerHasWon) {
-                result.textContent = `You win! ${playerChoice} beats ${computerChoice}.`;
-            } else {
-                result.textContent = `You lose! ${computerChoice} beats ${playerChoice}.`;
-            }
-            return playerHasWon;
-        }
-
-        const gamePoint = 3;
-        function updateGame(roundResult) {
-            const playerScore = document.querySelector("#player-score > span");
-            const computerScore = document.querySelector("#computer-score > span");
-            const result = document.querySelector("#result");
-            roundResult ? playerScore.textContent++ : computerScore.textContent++;
-            if (playerScore.textContent === gamePoint) {
-                result.textContent = "You won the game!";
-            } else if (computerScore.textContent == gamePoint) {
-                result.textContent = "You lost the game :(";
-            }
-        };
-
-        const choiceClick = document.querySelector("#player-choice");
-        choiceClick.addEventListener("click", (e) => {
-            const playerChoice = e.target.textContent.toLowerCase();
-            const roundResult = playRound(playerChoice, getComputerChoice());
-            updateGame(roundResult);
-        });
-
-    </script>
 
 </body>
 
