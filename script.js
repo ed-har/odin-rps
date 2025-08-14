@@ -15,6 +15,8 @@ function playRound(playerChoice, computerChoice) {
         playerChoice == "rock" && computerChoice == "scissor"
         || playerChoice == "paper" && computerChoice == "rock"
         || playerChoice == "scissor" && computerChoice == "paper");
+    playerChoice = capitalize(playerChoice);
+    computerChoice = capitalize(computerChoice)
     if (playerHasWon) {
         result.textContent = `You win! ${playerChoice} beats ${computerChoice}.`;
     } else {
@@ -23,9 +25,13 @@ function playRound(playerChoice, computerChoice) {
     return playerHasWon;
 }
 
+function capitalize(text) {
+    return text.slice(0, 1).toUpperCase() + text.slice(1)
+}
+
 const gamePoint = 3;
 let playerScore = 0;
-let computerScore = 2;
+let computerScore = 0;
 
 function updateScore(roundResult) {
     if (roundResult === 'draw') return;
@@ -60,6 +66,7 @@ function handleChoice(e) {
 function handleRestart() {
     updateScore("game-end");
     toggleButton();
+    document.querySelector("#result").textContent = "Pick your choice and start the game!";
 }
 
 function toggleButton() {

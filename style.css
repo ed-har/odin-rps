@@ -1,3 +1,45 @@
 .hidden {
     display: none;
 }
+
+body {
+    font-size: 24px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.container {
+    width: 500px;
+    padding: 24px;
+    margin: 0 auto;
+    margin-top: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: aquamarine;
+    border: 2px solid black;
+}
+
+button {
+    padding: 8px;
+    margin-bottom: 24px;
+    margin-left: 8px;
+    margin-right: 8px;
+    font-size: 24px;
+    background-color: aliceblue;
+}
+
+div #result {
+    margin-bottom: 24px;
+    font-weight: bolder;
+}
+
+div #score {
+    background-color: beige;
+    border: 2px solid black;
+    padding: 8px;
+}
+div #score p {
+    margin: 0;
+    padding: 8px 16px;
+}
+
